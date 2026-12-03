@@ -18,5 +18,5 @@ Redux 11 is Linux that looks almost exactly like Windows 11 without the bloat, j
 Do work like never before with Libre office and other varieties of tools for Linux like Wine, Virtual box support and much more!
 Even gaming is good with processes that are unnecessary will turn of after RAM use ups by 5% after an idle scan (Done when PC is in sleep/Idle)
 
-##Disclaimer!
+## Disclaimer!
 I do not own the rights to Windows 11 or Microsoft's assets!
