@@ -1,962 +1,404 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redux 11 — Emerald Edition | AcidCat44</title>
-  <meta name="description" content="Redux 11 by AcidCat44 — Streamlined, high-performance Windows 11 refinement and utility suite with an emerald glass aesthetic." />
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          animation: {
-            'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
-            'matrix-float': 'matrixFloat 7s ease-in-out infinite',
-          },
-          keyframes: {
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.45' },
-              '50%': { opacity: '0.85' },
-            },
-            matrixFloat: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07120d">
+  <title>Redux 11 — Windows, refined</title>
+  <meta name="description" content="Redux 11 is a streamlined Windows 11 optimization project by AcidCat44.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* =====================================================================
-       EMERALD / MATRIX / GLASSY GREEN DESIGN TOKENS
-       ===================================================================== */
-    .acrylic-green {
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    :root {
+      --bg: #07120d;
+      --surface: rgba(16, 40, 28, .72);
+      --surface-strong: rgba(20, 56, 38, .92);
+      --line: rgba(145, 255, 192, .14);
+      --text: #effff5;
+      --muted: #a9bfaf;
+      --green: #66f2a3;
+      --green-bright: #a6ffca;
+      --green-dark: #1bc66a;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .38);
     }
 
-    /* Deep Forest & Obsidian Green Dark Theme */
-    .mica-emerald-dark {
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
       background:
-        radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.24), transparent 44%),
-        radial-gradient(circle at 86% 18%, rgba(52, 211, 153, 0.16), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(5, 150, 105, 0.18), transparent 52%),
-        linear-gradient(180deg, #030B08 0%, #05120D 50%, #020806 100%);
+        radial-gradient(circle at 78% 8%, rgba(62, 230, 137, .18), transparent 26rem),
+        radial-gradient(circle at 12% 68%, rgba(24, 166, 92, .12), transparent 28rem),
+        linear-gradient(145deg, #06110b 0%, #09170f 48%, #050c08 100%);
+      overflow-x: hidden;
     }
 
-    /* Crisp Mint-Tinted Light Theme */
-    .mica-emerald-light {
-      background:
-        radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.16), transparent 45%),
-        radial-gradient(circle at 86% 18%, rgba(52, 211, 153, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(167, 243, 208, 0.35), transparent 55%),
-        #EFFAF4;
-    }
-
-    /* Simulated Windows 11 Emerald Bloom Wallpaper */
-    .win11-emerald-bloom-dark {
-      background:
-        radial-gradient(ellipse at 65% 42%, rgba(52, 211, 153, 0.55) 0%, transparent 50%),
-        radial-gradient(ellipse at 32% 62%, rgba(5, 150, 105, 0.72) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.45) 0%, transparent 65%),
-        linear-gradient(135deg, #020C08 0%, #06281E 50%, #03150F 100%);
-    }
-    .win11-emerald-bloom-light {
-      background:
-        radial-gradient(ellipse at 65% 42%, rgba(52, 211, 153, 0.55) 0%, transparent 55%),
-        radial-gradient(ellipse at 32% 62%, rgba(16, 185, 129, 0.45) 0%, transparent 55%),
-        linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 50%, #ECFDF5 100%);
-    }
-
-    /* Subtle Matrix Grid Overlay */
-    .emerald-grid-pattern {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
-      background-size: 36px 36px;
+        linear-gradient(rgba(154, 255, 196, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154, 255, 196, .025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
 
-    /* Custom Emerald Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background: rgba(6, 17, 11, .72);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
-    ::-webkit-scrollbar-track {
-      background: #030B08;
+
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Manrope", sans-serif; font-weight: 800; }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+      padding: 8px;
+      border: 1px solid rgba(174, 255, 205, .28);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(166, 255, 202, .18), rgba(18, 117, 67, .18));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.22), 0 8px 24px rgba(38, 220, 119, .12);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #059669;
-      border-radius: 9999px;
+
+    .brand-mark span { border-radius: 2px; background: var(--green); box-shadow: 0 0 10px rgba(102, 242, 163, .45); }
+    .brand small { display: block; color: var(--muted); font-family: "DM Sans", sans-serif; font-size: 11px; margin-top: 1px; }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a { padding: 10px 14px; color: var(--muted); border-radius: 10px; font-size: 14px; transition: .2s ease; }
+    .nav-links a:hover { color: var(--text); background: rgba(112, 245, 168, .08); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #10B981;
+
+    .button:hover { transform: translateY(-2px); }
+    .button-primary {
+      color: #062014;
+      background: linear-gradient(135deg, #a8ffca 0%, #56e994 48%, #20c86c 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.72), 0 14px 34px rgba(39, 210, 116, .22);
+    }
+    .button-primary:hover { box-shadow: inset 0 1px 1px rgba(255,255,255,.72), 0 18px 42px rgba(39, 210, 116, .32); }
+    .button-secondary { background: rgba(126, 236, 170, .08); border-color: var(--line); }
+    .button-secondary:hover { background: rgba(126, 236, 170, .13); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 52px;
+      min-height: 690px;
+      padding: 72px 0 88px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      color: var(--green-bright);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(112, 239, 165, .07);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+
+    h1 {
+      max-width: 650px;
+      margin: 0 0 22px;
+      font-size: clamp(48px, 7vw, 78px);
+      line-height: .98;
+      letter-spacing: -.065em;
+    }
+
+    h1 span {
+      color: transparent;
+      background: linear-gradient(135deg, #d0ffe2 5%, #66f2a3 55%, #20bc65 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-copy { max-width: 600px; margin: 0 0 32px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-visual { position: relative; min-height: 430px; display: grid; place-items: center; }
+    .orb {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, rgba(190,255,215,.9), rgba(79,225,143,.62) 22%, rgba(15,131,70,.24) 58%, transparent 70%);
+      filter: blur(.2px);
+      box-shadow: 0 0 100px rgba(49,220,124,.22);
+    }
+
+    .orb::before, .orb::after { content: ""; position: absolute; border: 1px solid rgba(167,255,201,.18); border-radius: 50%; }
+    .orb::before { inset: -38px; }
+    .orb::after { inset: -76px; }
+
+    .glass-panel {
+      position: relative;
+      z-index: 2;
+      width: min(390px, 90%);
+      padding: 16px;
+      border: 1px solid rgba(188,255,215,.23);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(174,255,209,.13), rgba(20,76,48,.35));
+      backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 30px 70px rgba(0,0,0,.42);
+      transform: rotate(-2deg);
+    }
+
+    .panel-top { display: flex; justify-content: space-between; align-items: center; padding: 5px 5px 14px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(175,255,206,.55); }
+    .panel-label { color: #b9d4c1; font-size: 12px; }
+
+    .panel-screen {
+      min-height: 230px;
+      padding: 22px;
+      border: 1px solid rgba(182,255,211,.12);
+      border-radius: 16px;
+      background:
+        linear-gradient(rgba(121,255,179,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(121,255,179,.055) 1px, transparent 1px),
+        rgba(3,15,9,.72);
+      background-size: 24px 24px;
+    }
+
+    .panel-stat { display: flex; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+    .panel-stat strong { font-family: "Manrope", sans-serif; font-size: 38px; }
+    .panel-stat span { color: var(--green); font-size: 13px; }
+    .bar { height: 7px; margin: 12px 0; border-radius: 99px; background: rgba(154,255,195,.09); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #36b96d, #9effc5); box-shadow: 0 0 12px rgba(101,242,163,.5); }
+
+    section { scroll-margin-top: 90px; }
+    .features { padding: 40px 0 100px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 28px; }
+    .section-head h2 { margin: 8px 0 0; font-size: clamp(32px, 5vw, 50px); letter-spacing: -.045em; }
+    .section-head p { max-width: 430px; margin: 0 0 4px; color: var(--muted); line-height: 1.7; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      position: relative;
+      min-height: 250px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(35,83,57,.55), rgba(10,28,18,.68));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.055), var(--shadow);
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -90px;
+      bottom: -100px;
+      border-radius: 50%;
+      background: rgba(76, 242, 144, .11);
+      filter: blur(8px);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 32px;
+      border: 1px solid rgba(164,255,199,.18);
+      border-radius: 14px;
+      color: var(--green-bright);
+      background: linear-gradient(145deg, rgba(146,255,190,.15), rgba(21,125,70,.12));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.12);
+      font-size: 20px;
+    }
+
+    .card h3 { margin: 0 0 10px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.65; }
+
+    .cta {
+      margin: 20px 0 80px;
+      padding: 46px;
+      border: 1px solid rgba(172,255,206,.2);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(135,255,183,.18), transparent 16rem),
+        linear-gradient(135deg, rgba(31,91,58,.74), rgba(9,27,17,.86));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.08), var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .cta h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; }
+    .cta p { margin: 0; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 90px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--green-bright); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 54px; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 380px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 12px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .card { min-height: 210px; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      .nav { height: 68px; }
+      .nav-links a:not(.nav-releases) { display: none; }
+      .nav-links .nav-releases { padding: 9px 12px; }
+      .hero { min-height: auto; gap: 24px; padding: 44px 0 60px; }
+      h1 { font-size: 48px; }
+      .hero-copy { font-size: 16px; }
+      .hero-actions { display: grid; }
+      .button { width: 100%; }
+      .hero-visual { min-height: 330px; }
+      .orb { width: 270px; height: 270px; }
+      .glass-panel { width: 100%; }
+      .features { padding-bottom: 60px; }
+      .cta { margin-bottom: 50px; padding: 28px 22px; display: block; }
+      .cta .button { margin-top: 24px; }
+      .footer-inner { padding: 24px 0; display: grid; gap: 12px; }
     }
   </style>
 </head>
-
-<body class="font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 transition-colors duration-300 dark:mica-emerald-dark mica-emerald-light text-emerald-950 dark:text-emerald-50 min-h-screen overflow-x-hidden emerald-grid-pattern">
-
-  <!-- =====================================================================
-       TOP CUSTOMIZATION & EXPORT HELPER BAR (FOR ACIDCAT44)
-       ===================================================================== -->
-  <div id="template-banner" class="relative z-50 bg-emerald-500/15 border-b border-emerald-500/30 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-      <div class="flex items-center gap-2 text-emerald-900 dark:text-emerald-200">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500 text-slate-950 tracking-wide uppercase shadow-sm">Emerald Edition</span>
-        <span>
-          Configured for <strong>AcidCat44/Redux-11</strong>. Use <strong>Quick Edit Mode</strong> to customize text or links live &amp; export HTML.
-        </span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="toggleInlineEdit()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-900 dark:text-emerald-200 font-semibold transition border border-emerald-500/30">
-          Toggle Live Edit
-        </button>
-        <button onclick="document.getElementById('template-banner').remove()" aria-label="Dismiss banner" class="p-1 rounded-lg hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 transition">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       STICKY GLASSY EMERALD NAVIGATION BAR
-       ===================================================================== -->
-  <header class="sticky top-0 z-40 border-b border-emerald-500/20 acrylic-green bg-emerald-50/80 dark:bg-[#030D09]/80 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Brand Identity -->
-      <a href="#index" onclick="navigateTo('index')" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600 p-0.5 shadow-lg shadow-emerald-500/30 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full rounded-[10px] bg-[#030D09] flex items-center justify-center">
-            <!-- Custom 4-Pane Emerald Windows 11 Glyph -->
-            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="3" y="3" width="8" height="8" rx="1.8" />
-              <rect x="13" y="3" width="8" height="8" rx="1.8" opacity="0.7" />
-              <rect x="3" y="13" width="8" height="8" rx="1.8" opacity="0.7" />
-              <rect x="13" y="13" width="8" height="8" rx="1.8" />
-            </svg>
-          </div>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-bold tracking-tight text-base sm:text-lg leading-none flex items-center gap-2">
-            Redux 11
-          </span>
-          <span class="text-[11px] text-emerald-700/80 dark:text-emerald-400/80 mt-0.5 font-mono">by AcidCat44</span>
-        </div>
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top" aria-label="Redux 11 home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Redux 11<small>by AcidCat44</small></span>
       </a>
-
-      <!-- Primary Multi-Page Navigation Links (#index, #download, GitHub Redirect) -->
-      <nav class="hidden md:flex items-center gap-2 p-1 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-        <a href="#index" id="nav-index" onclick="navigateTo('index')"
-          class="nav-pill px-4 py-1.5 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950 shadow-sm transition">
-          Index
-        </a>
-        <a href="#download" id="nav-download" onclick="navigateTo('download')"
-          class="nav-pill px-4 py-1.5 rounded-xl text-sm font-semibold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-500/15 transition flex items-center gap-1.5">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          Download
-        </a>
-        <button onclick="openGithubRedirectModal()"
-          class="px-4 py-1.5 rounded-xl text-sm font-semibold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-500/15 transition flex items-center gap-1.5">
-          <i data-lucide="github" class="w-3.5 h-3.5"></i>
-          GitHub
-          <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-75"></i>
-        </button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a class="nav-releases" href="https://github.com/AcidCat44/Redux-11/releases">Releases</a>
+        <a class="button button-primary nav-releases" href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener">GitHub</a>
       </nav>
-
-      <!-- Utility Controls: Quick Edit, Export HTML, Light/Dark Toggle, Direct Repo -->
-      <div class="flex items-center gap-2">
-        <!-- Quick Edit Toggle -->
-        <button id="edit-mode-btn" onclick="toggleInlineEdit()" title="Edit text and links directly on the page"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 transition">
-          <i data-lucide="pen-line" class="w-3.5 h-3.5 text-emerald-500"></i>
-          <span id="edit-mode-label">Quick Edit Mode</span>
-        </button>
-
-        <!-- Copy Updated HTML Button (Appears when Quick Edit Mode is active) -->
-        <button id="export-html-btn" onclick="exportUpdatedHtml()" title="Copy your edited HTML source code to clipboard"
-          class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-lime-400 hover:bg-lime-300 text-slate-950 shadow-md shadow-lime-500/20 transition">
-          <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
-          <span>Copy HTML</span>
-        </button>
-
-        <!-- Mint Light / Emerald Dark Toggle -->
-        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Mint Light / Emerald Dark Theme"
-          class="p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 transition">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-lime-300"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-emerald-800"></i>
-        </button>
-
-        <!-- Immediate External GitHub Link -->
-        <a href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-lime-400 text-slate-950 shadow-lg shadow-emerald-500/25 transition">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span class="hidden xs:inline sm:inline">Repo</span>
-        </a>
-
-        <!-- Mobile Hamburger Button -->
-        <button onclick="toggleMobileMenu()" aria-label="Toggle Mobile Navigation"
-          class="md:hidden p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200">
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-emerald-500/20 px-4 py-3 space-y-2 bg-emerald-50/95 dark:bg-[#030D09]/95 backdrop-blur-xl">
-      <a href="#index" onclick="navigateTo('index'); toggleMobileMenu();" class="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500/15 text-emerald-900 dark:text-emerald-200">
-        <i data-lucide="home" class="w-4 h-4 text-emerald-500"></i> Index (Home)
-      </a>
-      <a href="#download" onclick="navigateTo('download'); toggleMobileMenu();" class="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200">
-        <i data-lucide="download" class="w-4 h-4 text-emerald-500"></i> Download Hub
-      </a>
-      <button onclick="toggleMobileMenu(); openGithubRedirectModal();" class="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 text-left">
-        <i data-lucide="github" class="w-4 h-4 text-emerald-500"></i> GitHub Redirect
-      </button>
-      <div class="pt-2 border-t border-emerald-500/20 flex items-center justify-between gap-2">
-        <button onclick="toggleInlineEdit(); toggleMobileMenu();" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-          Toggle Quick Edit Mode
-        </button>
-        <button onclick="exportUpdatedHtml(); toggleMobileMenu();" class="px-3 py-2 rounded-xl text-xs font-bold bg-lime-400 text-slate-950">
-          Copy HTML
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- =====================================================================
-       MAIN SPA CONTENT AREA
-       ===================================================================== -->
-  <main class="relative">
+  <main id="top">
+    <div class="shell hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Open source Windows 11 project</div>
+        <h1>Windows 11,<br><span>beautifully reduced.</span></h1>
+        <p class="hero-copy">A cleaner, faster and more focused Windows experience—built with transparent scripts and a stronger sense of control.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/AcidCat44/Redux-11/releases">Download now <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener">View source</a>
+        </div>
+      </div>
 
-    <!-- ===================================================================
-         VIEW 1: INDEX (HOME) PAGE (#index)
-         =================================================================== -->
-    <div id="view-index" class="spa-view">
-
-      <!-- HERO SECTION -->
-      <section class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-        <!-- Ambient Emerald Glow -->
-        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-emerald-500/25 blur-[130px] rounded-full animate-pulse-glow"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <!-- GitHub Status Badge -->
-          <button onclick="openGithubRedirectModal()"
-            class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-medium acrylic-green bg-white/70 dark:bg-emerald-950/50 border border-emerald-500/30 hover:border-emerald-400 transition mb-7 shadow-sm shadow-emerald-500/10">
-            <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
-            <span class="font-mono text-emerald-900 dark:text-emerald-200">github.com/AcidCat44/Redux-11</span>
-            <span class="text-emerald-500/50">|</span>
-            <span class="text-emerald-700 dark:text-lime-300 font-bold flex items-center gap-1">
-              Open Repository <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </span>
-          </button>
-
-          <!-- Hero Title -->
-          <h1 data-editable="true" class="max-w-4xl mx-auto text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.07] mb-6">
-            Windows 11, <span class="bg-gradient-to-r from-emerald-400 via-green-400 to-lime-300 bg-clip-text text-transparent">Purged of Bloat &amp; Supercharged.</span>
-          </h1>
-
-          <!-- Hero Subtitle -->
-          <p data-editable="true" class="max-w-2xl mx-auto text-base sm:text-xl text-emerald-900/80 dark:text-emerald-100/75 leading-relaxed mb-9">
-            <strong>Redux 11</strong> strips away background telemetry, cuts idle memory consumption, and refines the modern desktop shell—engineered for maximum responsiveness and complete user control.
-          </p>
-
-          <!-- Primary CTAs: Download Page, Quick Start, GitHub -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-12">
-            <a href="#download" onclick="navigateTo('download')"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-gradient-to-r from-emerald-500 via-green-500 to-lime-400 hover:brightness-110 text-slate-950 shadow-xl shadow-emerald-500/25 transition">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Download Redux 11</span>
-            </a>
-
-            <a href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold acrylic-green bg-white/75 dark:bg-emerald-950/50 hover:bg-emerald-500/15 border border-emerald-500/35 text-emerald-950 dark:text-emerald-100 transition">
-              <i data-lucide="github" class="w-4 h-4 text-emerald-500"></i>
-              <span>View on GitHub</span>
-            </a>
+      <div class="hero-visual" aria-label="Redux 11 system preview">
+        <div class="orb"></div>
+        <div class="glass-panel">
+          <div class="panel-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="panel-label">Redux Control</span>
           </div>
-
-          <!-- Telemetry & Benchmark Strip -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
-            <div class="acrylic-green bg-white/75 dark:bg-emerald-950/40 border border-emerald-500/25 rounded-2xl p-4 text-center shadow-sm">
-              <div data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-lime-300 font-mono">-44%</div>
-              <div data-editable="true" class="text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-200/70 mt-1">Idle RAM Footprint</div>
-            </div>
-            <div class="acrylic-green bg-white/75 dark:bg-emerald-950/40 border border-emerald-500/25 rounded-2xl p-4 text-center shadow-sm">
-              <div data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">0.5ms</div>
-              <div data-editable="true" class="text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-200/70 mt-1">Kernel Timer Precision</div>
-            </div>
-            <div class="acrylic-green bg-white/75 dark:bg-emerald-950/40 border border-emerald-500/25 rounded-2xl p-4 text-center shadow-sm">
-              <div data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-teal-300 font-mono">1-Click</div>
-              <div data-editable="true" class="text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-200/70 mt-1">Restore Point &amp; Undo</div>
-            </div>
-            <div class="acrylic-green bg-white/75 dark:bg-emerald-950/40 border border-emerald-500/25 rounded-2xl p-4 text-center shadow-sm">
-              <div data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-lime-300 font-mono">100%</div>
-              <div data-editable="true" class="text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-200/70 mt-1">Open-Source Scripts</div>
-            </div>
+          <div class="panel-screen">
+            <div class="panel-stat"><strong>11</strong><span>Optimized</span></div>
+            <div class="bar"><i style="width: 88%"></i></div>
+            <div class="bar"><i style="width: 64%"></i></div>
+            <div class="bar"><i style="width: 76%"></i></div>
+            <div style="display:flex;justify-content:space-between;margin-top:24px;color:#91baa1;font-size:12px"><span>Privacy</span><span>Performance</span></div>
           </div>
         </div>
-      </section>
-
-      <!-- INTERACTIVE GREEN DESKTOP PREVIEW & MODE SWITCHER -->
-      <section id="preview" class="py-12 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-lime-400 font-bold">Live Environment Preview</span>
-              <h2 data-editable="true" class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Explore Redux 11 Profiles</h2>
-              <p data-editable="true" class="text-sm sm:text-base text-emerald-900/80 dark:text-emerald-200/75 mt-2 max-w-2xl">
-                Toggle between system optimization presets to inspect how Redux 11 tunes memory, latency, and desktop shell behavior.
-              </p>
-            </div>
-
-            <!-- Profile Switcher Tabs -->
-            <div class="inline-flex p-1.5 rounded-2xl acrylic-green bg-white/75 dark:bg-emerald-950/50 border border-emerald-500/30 self-start">
-              <button onclick="setDemoProfile('minimal')" id="tab-minimal"
-                class="demo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 shadow transition">
-                Clean Shell
-              </button>
-              <button onclick="setDemoProfile('gaming')" id="tab-gaming"
-                class="demo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200 hover:text-emerald-500 transition">
-                Low-Latency
-              </button>
-              <button onclick="setDemoProfile('toolkit')" id="tab-toolkit"
-                class="demo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-900 dark:text-emerald-200 hover:text-emerald-500 transition">
-                Tweak Matrix
-              </button>
-            </div>
-          </div>
-
-          <!-- Simulated Windows 11 Emerald Glass Desktop Frame -->
-          <div class="rounded-3xl p-2 sm:p-3 acrylic-green bg-white/60 dark:bg-emerald-950/35 border border-emerald-500/30 shadow-2xl shadow-emerald-950/40">
-            <div class="relative rounded-2xl overflow-hidden dark:win11-emerald-bloom-dark win11-emerald-bloom-light min-h-[430px] sm:min-h-[480px] flex flex-col justify-between p-4 sm:p-8 transition-all duration-500">
-
-              <!-- Simulated Top Telemetry Pill -->
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl acrylic-green bg-white/80 dark:bg-[#030D09]/75 border border-emerald-500/30 font-mono text-emerald-950 dark:text-emerald-200">
-                  <span class="w-2 h-2 rounded-full bg-lime-400"></span>
-                  <span id="demo-status-pill">Profile: Clean Shell • 1.35 GB RAM Used</span>
-                </div>
-                <a href="#download" onclick="navigateTo('download')"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl acrylic-green bg-emerald-500/90 hover:bg-lime-400 text-slate-950 font-bold transition shadow">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span>Get This Build</span>
-                </a>
-              </div>
-
-              <!-- Center Floating Acrylic Window -->
-              <div class="my-6 mx-auto w-full max-w-3xl rounded-2xl acrylic-green bg-white/90 dark:bg-[#04120D]/85 border border-emerald-500/35 shadow-2xl overflow-hidden transition-all duration-300">
-                <!-- Titlebar -->
-                <div class="px-4 py-3 border-b border-emerald-500/20 flex items-center justify-between bg-emerald-500/5">
-                  <div class="flex items-center gap-2.5">
-                    <div class="w-3 h-3 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400"></div>
-                    <span id="window-title" class="text-xs sm:text-sm font-bold font-mono text-emerald-950 dark:text-emerald-100">Redux 11 — Shell &amp; Bloatware Optimizer</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
-                    <span class="w-6 h-6 rounded-lg hover:bg-emerald-500/15 flex items-center justify-center text-xs">—</span>
-                    <span class="w-6 h-6 rounded-lg hover:bg-emerald-500/15 flex items-center justify-center text-xs">□</span>
-                    <span class="w-6 h-6 rounded-lg hover:bg-rose-500/20 hover:text-rose-400 flex items-center justify-center text-xs">✕</span>
-                  </div>
-                </div>
-
-                <!-- Dynamic Window Content -->
-                <div id="window-body" class="p-5 sm:p-6 space-y-5"></div>
-              </div>
-
-              <!-- Simulated Centered Windows 11 Emerald Taskbar -->
-              <div class="mx-auto px-4 py-2 rounded-2xl acrylic-green bg-white/85 dark:bg-[#030D09]/80 border border-emerald-500/35 shadow-lg flex items-center gap-3 sm:gap-4">
-                <button onclick="setDemoProfile('minimal')" title="Clean Shell" class="p-2 rounded-xl hover:bg-emerald-500/20 text-emerald-500 transition">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                    <rect x="3" y="3" width="8" height="8" rx="1.5" />
-                    <rect x="13" y="3" width="8" height="8" rx="1.5" opacity="0.75" />
-                    <rect x="3" y="13" width="8" height="8" rx="1.5" opacity="0.75" />
-                    <rect x="13" y="13" width="8" height="8" rx="1.5" />
-                  </svg>
-                </button>
-                <div class="h-5 w-px bg-emerald-500/25"></div>
-                <button onclick="setDemoProfile('minimal')" class="p-2 rounded-xl hover:bg-emerald-500/15 transition" title="Clean Shell">
-                  <i data-lucide="folder" class="w-4 h-4 text-emerald-400"></i>
-                </button>
-                <button onclick="setDemoProfile('gaming')" class="p-2 rounded-xl hover:bg-emerald-500/15 transition" title="Low-Latency Mode">
-                  <i data-lucide="gauge" class="w-4 h-4 text-lime-400"></i>
-                </button>
-                <button onclick="setDemoProfile('toolkit')" class="p-2 rounded-xl hover:bg-emerald-500/15 transition" title="Tweak Matrix">
-                  <i data-lucide="sliders" class="w-4 h-4 text-teal-400"></i>
-                </button>
-                <button onclick="openGithubRedirectModal()" class="p-2 rounded-xl hover:bg-emerald-500/15 transition" title="GitHub Repository">
-                  <i data-lucide="github" class="w-4 h-4 text-emerald-300"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CORE HIGHLIGHTS & SYSTEM REQUIREMENTS -->
-      <section id="features" class="py-12 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-lime-400 font-bold">Core Architecture</span>
-            <h2 data-editable="true" class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">Engineered for Speed, Privacy &amp; Control</h2>
-            <p data-editable="true" class="text-emerald-900/80 dark:text-emerald-200/75 mt-3 text-sm sm:text-base">
-              Every tweak in Redux 11 is transparent, reversible, and publicly auditable in the AcidCat44/Redux-11 repository.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
-            <!-- Highlight 1 -->
-            <div class="group rounded-3xl p-6 sm:p-7 acrylic-green bg-white/75 dark:bg-emerald-950/35 border border-emerald-500/25 hover:border-emerald-400/60 transition-all shadow-sm hover:shadow-xl hover:shadow-emerald-500/10">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                <i data-lucide="zap" class="w-6 h-6"></i>
-              </div>
-              <h3 data-editable="true" class="text-lg font-bold mb-2">Debloated Core Footprint</h3>
-              <p data-editable="true" class="text-sm text-emerald-900/80 dark:text-emerald-200/75 leading-relaxed">
-                Strips preinstalled consumer stubs, sponsored Start Menu ads, and redundant background services while preserving Windows Update and Store stability.
-              </p>
-            </div>
-
-            <!-- Highlight 2 -->
-            <div class="group rounded-3xl p-6 sm:p-7 acrylic-green bg-white/75 dark:bg-emerald-950/35 border border-emerald-500/25 hover:border-emerald-400/60 transition-all shadow-sm hover:shadow-xl hover:shadow-emerald-500/10">
-              <div class="w-12 h-12 rounded-2xl bg-lime-500/15 text-lime-500 dark:text-lime-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                <i data-lucide="cpu" class="w-6 h-6"></i>
-              </div>
-              <h3 data-editable="true" class="text-lg font-bold mb-2">Low-Latency Scheduler</h3>
-              <p data-editable="true" class="text-sm text-emerald-900/80 dark:text-emerald-200/75 leading-relaxed">
-                Optimizes foreground thread priority, timer resolution, and power throttling for snappier desktop response and consistent frame pacing.
-              </p>
-            </div>
-
-            <!-- Highlight 3 -->
-            <div class="group rounded-3xl p-6 sm:p-7 acrylic-green bg-white/75 dark:bg-emerald-950/35 border border-emerald-500/25 hover:border-emerald-400/60 transition-all shadow-sm hover:shadow-xl hover:shadow-emerald-500/10">
-              <div class="w-12 h-12 rounded-2xl bg-teal-500/15 text-teal-500 dark:text-teal-300 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                <i data-lucide="shield-check" class="w-6 h-6"></i>
-              </div>
-              <h3 data-editable="true" class="text-lg font-bold mb-2">Telemetry Lockdown</h3>
-              <p data-editable="true" class="text-sm text-emerald-900/80 dark:text-emerald-200/75 leading-relaxed">
-                Silences background diagnostic collectors, advertising identifiers, and cloud content suggestions without breaking essential system security.
-              </p>
-            </div>
-          </div>
-
-          <!-- Quick-Start Install & System Requirements Split -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Quick-Start One-Liner -->
-            <div class="lg:col-span-7 rounded-3xl p-6 sm:p-8 acrylic-green bg-white/80 dark:bg-emerald-950/40 border border-emerald-500/30 shadow-lg flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-lime-400 font-bold">Instant Deployment</span>
-                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">PowerShell Admin</span>
-                </div>
-                <h3 data-editable="true" class="text-xl sm:text-2xl font-bold mb-2">Quick-Start Install Snippet</h3>
-                <p data-editable="true" class="text-xs sm:text-sm text-emerald-900/80 dark:text-emerald-200/75 mb-5">
-                  Launch Windows Terminal as Administrator and run the command below to fetch and initialize Redux 11 directly from GitHub:
-                </p>
-
-                <div class="relative rounded-2xl bg-[#020A07] text-emerald-300 border border-emerald-500/35 p-4 pr-24 font-mono text-xs sm:text-sm overflow-x-auto shadow-inner">
-                  <code id="cmd-quickstart">irm https://raw.githubusercontent.com/AcidCat44/Redux-11/main/redux11.ps1 | iex</code>
-                  <button onclick="copySnippet('cmd-quickstart', this)"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-lime-400 text-slate-950 text-xs font-sans font-bold transition">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="mt-6 pt-5 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs text-emerald-800 dark:text-emerald-300/80">Prefer offline archives or ISO builds?</span>
-                <a href="#download" onclick="navigateTo('download')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-600 dark:text-lime-300 hover:underline">
-                  <span>Go to Download Center</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- System Requirements Card -->
-            <div class="lg:col-span-5 rounded-3xl p-6 sm:p-8 acrylic-green bg-white/80 dark:bg-emerald-950/40 border border-emerald-500/30 shadow-lg">
-              <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-lime-400 font-bold">Compatibility</span>
-              <h3 data-editable="true" class="text-xl sm:text-2xl font-bold mt-1 mb-4">System Requirements</h3>
-              <ul data-editable="true" class="space-y-3 text-xs sm:text-sm text-emerald-900/90 dark:text-emerald-100/85">
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
-                  <span><strong>OS:</strong> Windows 11 (22H2, 23H2, or 24H2 — Home / Pro / Enterprise)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
-                  <span><strong>Architecture:</strong> 64-bit (x64) or ARM64 compatible hardware</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
-                  <span><strong>Memory:</strong> 4 GB RAM minimum (8 GB+ recommended)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
-                  <span><strong>Privileges:</strong> Local Administrator access &amp; PowerShell 5.1+</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
 
-    <!-- ===================================================================
-         VIEW 2: DEDICATED DOWNLOAD PAGE (#download)
-         =================================================================== -->
-    <div id="view-download" class="spa-view hidden">
-      <section class="min-h-[calc(100vh-11rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
-        <div class="w-full max-w-lg p-8 sm:p-12 rounded-3xl acrylic-green bg-white/85 dark:bg-emerald-950/45 border border-emerald-500/40 shadow-2xl shadow-emerald-950/30 text-center flex flex-col items-center">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center mb-5 shadow-inner">
-            <i data-lucide="download-cloud" class="w-7 h-7"></i>
-          </div>
-
-          <h1 data-editable="true" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-emerald-950 dark:text-emerald-50 mb-2">
-            Download
-          </h1>
-
-          <p data-editable="true" class="text-sm sm:text-base text-emerald-900/80 dark:text-emerald-200/75 mb-8">
-            Takes you to the github releases page)
-          </p>
-
-          <a href="https://github.com/AcidCat44/Redux-11/releases" target="_blank" rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-lg sm:text-xl font-extrabold bg-gradient-to-r from-emerald-500 via-green-500 to-lime-400 hover:brightness-110 text-slate-950 shadow-xl shadow-emerald-500/30 transition transform hover:-translate-y-0.5">
-            <i data-lucide="download" class="w-5 h-5"></i>
-            <span>Download</span>
-          </a>
+    <section class="shell features" id="features">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Built for control</div>
+          <h2>Less noise.<br>More Windows.</h2>
         </div>
-      </section>
-    </div>
+        <p>Redux 11 gives you a refined starting point, without hiding what it changes or where the control lives.</p>
+      </div>
 
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon">↯</div>
+          <h3>Lightweight by default</h3>
+          <p>Reduce unnecessary background activity and keep the focus on the apps you actually use.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">◈</div>
+          <h3>Privacy minded</h3>
+          <p>Review and disable intrusive settings with clear, open scripts you can inspect yourself.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⌁</div>
+          <h3>Visually refined</h3>
+          <p>A polished glass-green interface designed to feel fast, modern and unmistakably custom.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell cta">
+      <div>
+        <h2>Ready to refine Windows 11?</h2>
+        <p>Explore releases and review every change on GitHub.</p>
+      </div>
+      <a class="button button-primary" href="https://github.com/AcidCat44/Redux-11/releases">Open downloads <span aria-hidden="true">→</span></a>
+    </section>
   </main>
 
-  <!-- =====================================================================
-       GITHUB REDIRECT MODAL (3-SECOND OPTIONAL COUNTDOWN + IMMEDIATE LAUNCH)
-       ===================================================================== -->
-  <div id="github-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-3xl p-6 sm:p-8 acrylic-green bg-white/95 dark:bg-[#04140E]/95 border border-emerald-500/40 shadow-2xl shadow-emerald-500/20 text-center relative">
-      <button onclick="closeGithubRedirectModal()" aria-label="Close GitHub Redirect Modal"
-        class="absolute top-4 right-4 p-2 rounded-xl hover:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-
-      <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center mx-auto mb-4">
-        <i data-lucide="github" class="w-7 h-7"></i>
-      </div>
-
-      <h3 class="text-xl sm:text-2xl font-bold mb-2">Redirecting to GitHub</h3>
-      <p class="text-xs sm:text-sm text-emerald-900/80 dark:text-emerald-200/75 mb-5">
-        Opening official repository <span class="font-mono font-semibold text-emerald-600 dark:text-lime-300">AcidCat44/Redux-11</span> in <span id="redirect-countdown" class="font-mono font-bold text-lg text-emerald-500">3</span> seconds...
-      </p>
-
-      <!-- Progress Bar -->
-      <div class="w-full h-2 rounded-full bg-emerald-500/15 overflow-hidden mb-6">
-        <div id="redirect-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-1000 ease-linear" style="width: 100%;"></div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row items-center gap-3">
-        <a href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener noreferrer" onclick="closeGithubRedirectModal()"
-          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-lime-400 text-slate-950 shadow-lg shadow-emerald-500/20 hover:brightness-110 transition">
-          <span>Open Now</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
-        <button onclick="closeGithubRedirectModal()"
-          class="w-full inline-flex items-center justify-center px-5 py-3 rounded-2xl text-sm font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 border border-emerald-500/30 transition">
-          Cancel
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       FOOTER
-       ===================================================================== -->
-  <footer class="border-t border-emerald-500/20 acrylic-green bg-emerald-50/70 dark:bg-[#020A07]/80 py-10 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-300/75">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-        <span class="font-bold text-emerald-950 dark:text-emerald-100">Redux 11</span>
-        <span>•</span>
-        <span>Maintained by <a href="https://github.com/AcidCat44" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-lime-300 hover:underline font-semibold">AcidCat44</a></span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-5 font-medium">
-        <a href="#index" onclick="navigateTo('index')" class="hover:text-emerald-500 transition">Index</a>
-        <a href="#download" onclick="navigateTo('download')" class="hover:text-emerald-500 transition">Download</a>
-        <a href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition flex items-center gap-1.5">
-          <i data-lucide="github" class="w-4 h-4"></i> GitHub Repository
-        </a>
-        <a href="https://github.com/AcidCat44/Redux-11/issues" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition flex items-center gap-1.5">
-          <i data-lucide="bug" class="w-4 h-4"></i> Issues
-        </a>
+  <footer>
+    <div class="shell footer-inner">
+      <span>© 2026 Redux 11 · Maintained by AcidCat44</span>
+      <div class="footer-links">
+        <a href="#top">Top</a>
+        <a href="https://github.com/AcidCat44/Redux-11" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
-
-  <!-- Toast Notification Container (Replaces alert()) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- =====================================================================
-       VANILLA JAVASCRIPT SPA ROUTER, THEME, EDIT MODE & DEMO LOGIC
-       ===================================================================== -->
-  <script>
-    // Initialize Lucide icons
-    lucide.createIcons();
-
-    // ---------------------------------------------------------------------
-    // 1. MULTI-PAGE SPA HASH ROUTER (#index, #download, #github)
-    // ---------------------------------------------------------------------
-    function navigateTo(route) {
-      const views = {
-        index: document.getElementById('view-index'),
-        download: document.getElementById('view-download')
-      };
-
-      // Handle #github hash trigger
-      if (route === 'github') {
-        openGithubRedirectModal();
-        route = 'index';
-      }
-
-      const targetRoute = views[route] ? route : 'index';
-
-      // Toggle views
-      Object.keys(views).forEach(key => {
-        if (key === targetRoute) {
-          views[key].classList.remove('hidden');
-        } else {
-          views[key].classList.add('hidden');
-        }
-      });
-
-      // Update active navbar pill styling
-      const navIndex = document.getElementById('nav-index');
-      const navDownload = document.getElementById('nav-download');
-      if (navIndex && navDownload) {
-        [navIndex, navDownload].forEach(el => {
-          el.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-sm');
-          el.classList.add('text-emerald-900', 'dark:text-emerald-200');
-        });
-        const activeNav = targetRoute === 'download' ? navDownload : navIndex;
-        activeNav.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-sm');
-        activeNav.classList.remove('text-emerald-900', 'dark:text-emerald-200');
-      }
-
-      // Sync URL hash cleanly
-      if (window.location.hash !== `#${targetRoute}`) {
-        history.replaceState(null, '', `#${targetRoute}`);
-      }
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Listen to browser hash changes
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.replace('#', '') || 'index';
-      navigateTo(hash);
-    });
-
-    // Initial route resolution
-    (function initRoute() {
-      const initialHash = window.location.hash.replace('#', '') || 'index';
-      navigateTo(initialHash);
-    })();
-
-    // ---------------------------------------------------------------------
-    // 2. GITHUB REDIRECT MODAL WITH 3-SECOND COUNTDOWN
-    // ---------------------------------------------------------------------
-    let redirectTimer = null;
-
-    function openGithubRedirectModal() {
-      const modal = document.getElementById('github-modal');
-      const countdownEl = document.getElementById('redirect-countdown');
-      const progressBar = document.getElementById('redirect-progress-bar');
-
-      modal.classList.remove('hidden');
-      let secondsLeft = 3;
-      countdownEl.innerText = secondsLeft;
-      progressBar.style.width = '100%';
-
-      if (redirectTimer) clearInterval(redirectTimer);
-
-      // Animate progress bar smoothly
-      requestAnimationFrame(() => {
-        progressBar.style.width = '0%';
-      });
-
-      redirectTimer = setInterval(() => {
-        secondsLeft -= 1;
-        countdownEl.innerText = Math.max(0, secondsLeft);
-
-        if (secondsLeft <= 0) {
-          clearInterval(redirectTimer);
-          closeGithubRedirectModal();
-          window.open('https://github.com/AcidCat44/Redux-11', '_blank', 'noopener,noreferrer');
-          showToast('Opened AcidCat44/Redux-11 on GitHub');
-        }
-      }, 1000);
-    }
-
-    function closeGithubRedirectModal() {
-      if (redirectTimer) {
-        clearInterval(redirectTimer);
-        redirectTimer = null;
-      }
-      document.getElementById('github-modal').classList.add('hidden');
-    }
-
-    // ---------------------------------------------------------------------
-    // 3. EMERALD DARK / MINT LIGHT THEME SWITCHER
-    // ---------------------------------------------------------------------
-    function toggleTheme() {
-      const html = document.documentElement;
-      html.classList.toggle('dark');
-      const isDark = html.classList.contains('dark');
-      localStorage.setItem('redux11-green-theme', isDark ? 'dark' : 'light');
-      showToast(isDark ? 'Switched to Obsidian Emerald Dark' : 'Switched to Crisp Mint Light');
-    }
-
-    (function initTheme() {
-      const saved = localStorage.getItem('redux11-green-theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      }
-    })();
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    // ---------------------------------------------------------------------
-    // 4. TOAST NOTIFICATION & CLIPBOARD UTILITIES (NO alert())
-    // ---------------------------------------------------------------------
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl acrylic-green bg-[#03120C]/95 text-emerald-100 text-xs sm:text-sm font-medium border border-emerald-500/40 shadow-xl shadow-emerald-950/50 transform transition-all duration-300 translate-y-2 opacity-0';
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-lime-400"></span><span>${message}</span>`;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showToast(successMsg);
-      } catch (err) {
-        showToast('Copy failed — please select and copy manually.');
-      }
-    }
-
-    function copySnippet(elementId, buttonEl) {
-      const text = document.getElementById(elementId).innerText;
-      copyTextToClipboard(text, 'Copied to clipboard!');
-
-      if (buttonEl) {
-        const originalHTML = buttonEl.innerHTML;
-        buttonEl.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copied!</span>`;
-        lucide.createIcons();
-        setTimeout(() => {
-          buttonEl.innerHTML = originalHTML;
-          lucide.createIcons();
-        }, 2000);
-      }
-    }
-
-    // ---------------------------------------------------------------------
-    // 5. INTERACTIVE GREEN DESKTOP DEMO PROFILES
-    // ---------------------------------------------------------------------
-    const demoProfiles = {
-      minimal: {
-        status: 'Profile: Clean Shell • 1.35 GB RAM Used',
-        title: 'Redux 11 — Shell & Bloatware Optimizer',
-        body: `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <div class="text-xs text-emerald-800/80 dark:text-emerald-300/75">Active Processes</div>
-              <div class="text-xl font-extrabold font-mono text-emerald-600 dark:text-lime-300 mt-1">62 <span class="text-xs font-normal text-emerald-500">(-61)</span></div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <div class="text-xs text-emerald-800/80 dark:text-emerald-300/75">Telemetry Tasks</div>
-              <div class="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-1">Purged</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <div class="text-xs text-emerald-800/80 dark:text-emerald-300/75">Start Menu Ads</div>
-              <div class="text-xl font-extrabold font-mono text-emerald-600 dark:text-teal-300 mt-1">Disabled</div>
-            </div>
-          </div>
-          <div class="space-y-2.5 text-xs sm:text-sm">
-            <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-              <span>Strip Preinstalled Consumer App Stubs</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-lime-300 font-mono font-bold text-xs">ACTIVE</span>
-            </div>
-            <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-              <span>Restore Classic Right-Click Context Menu</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-lime-300 font-mono font-bold text-xs">ACTIVE</span>
-            </div>
-          </div>
-        `
-      },
-      gaming: {
-        status: 'Profile: Low-Latency • 0.50ms Timer Resolution',
-        title: 'Redux 11 — Kernel & Latency Profiler',
-        body: `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <div class="text-xs text-emerald-800/80 dark:text-emerald-300/75">Timer Resolution</div>
-              <div class="text-xl font-extrabold font-mono text-emerald-600 dark:text-lime-300 mt-1">0.50 ms</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <div class="text-xs text-emerald-800/80 dark:text-emerald-300/75">Power Scheme</div>
-              <div class="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-1">Redux Ultra</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-              <div class="text-xs text-emerald-800/80 dark:text-emerald-300/75">DPC Latency</div>
-              <div class="text-xl font-extrabold font-mono text-emerald-600 dark:text-teal-300 mt-1">&lt; 42 µs</div>
-            </div>
-          </div>
-          <div class="space-y-2.5 text-xs sm:text-sm">
-            <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-              <span>Foreground GPU &amp; CPU Thread Priority Boost</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-lime-300 font-mono font-bold text-xs">LOCKED</span>
-            </div>
-            <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-              <span>Disable Background Power Throttling &amp; Game DVR</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 dark:text-lime-300 font-mono font-bold text-xs">LOCKED</span>
-            </div>
-          </div>
-        `
-      },
-      toolkit: {
-        status: 'Profile: Tweak Matrix • Interactive System Switches',
-        title: 'Redux 11 — Modular Tweaks & Rollback Manager',
-        body: `
-          <div class="space-y-3 text-xs sm:text-sm">
-            <label class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 cursor-pointer hover:border-emerald-400 transition">
-              <div>
-                <div class="font-bold">Compact File Explorer Header</div>
-                <div class="text-xs text-emerald-800/75 dark:text-emerald-300/70">Maximizes vertical file viewport space</div>
-              </div>
-              <input type="checkbox" checked onchange="showToast('Toggled Compact File Explorer Header')" class="w-4 h-4 accent-emerald-500 rounded" />
-            </label>
-            <label class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 cursor-pointer hover:border-emerald-400 transition">
-              <div>
-                <div class="font-bold">Disable Lockscreen Spotlight &amp; Tips</div>
-                <div class="text-xs text-emerald-800/75 dark:text-emerald-300/70">Removes promotional overlays on sign-in</div>
-              </div>
-              <input type="checkbox" checked onchange="showToast('Toggled Lockscreen Spotlight preference')" class="w-4 h-4 accent-emerald-500 rounded" />
-            </label>
-            <label class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 cursor-pointer hover:border-emerald-400 transition">
-              <div>
-                <div class="font-bold">Enable Win32 Long Paths (&gt;260 chars)</div>
-                <div class="text-xs text-emerald-800/75 dark:text-emerald-300/70">Ideal for Node, Rust, and C++ build trees</div>
-              </div>
-              <input type="checkbox" onchange="showToast('Toggled Win32 Long Paths support')" class="w-4 h-4 accent-emerald-500 rounded" />
-            </label>
-          </div>
-        `
-      }
-    };
-
-    function setDemoProfile(profileKey) {
-      const data = demoProfiles[profileKey];
-      if (!data) return;
-
-      document.getElementById('demo-status-pill').innerText = data.status;
-      document.getElementById('window-title').innerText = data.title;
-      document.getElementById('window-body').innerHTML = data.body;
-
-      document.querySelectorAll('.demo-tab').forEach(tab => {
-        tab.classList.remove('bg-emerald-500', 'text-slate-950', 'font-bold', 'shadow');
-        tab.classList.add('text-emerald-900', 'dark:text-emerald-200', 'font-semibold');
-      });
-      const activeTab = document.getElementById(`tab-${profileKey}`);
-      if (activeTab) {
-        activeTab.classList.add('bg-emerald-500', 'text-slate-950', 'font-bold', 'shadow');
-        activeTab.classList.remove('text-emerald-900', 'dark:text-emerald-200', 'font-semibold');
-      }
-    }
-
-    setDemoProfile('minimal');
-
-    // ---------------------------------------------------------------------
-    // 6. QUICK EDIT MODE + EXPORT / COPY UPDATED HTML
-    // ---------------------------------------------------------------------
-    let editModeActive = false;
-
-    function toggleInlineEdit() {
-      editModeActive = !editModeActive;
-      const editableNodes = document.querySelectorAll('[data-editable="true"]');
-      const btnLabel = document.getElementById('edit-mode-label');
-      const exportBtn = document.getElementById('export-html-btn');
-
-      editableNodes.forEach(node => {
-        node.contentEditable = editModeActive ? 'true' : 'false';
-        if (editModeActive) {
-          node.classList.add('outline-dashed', 'outline-1', 'outline-lime-400', 'rounded-lg', 'px-1');
-        } else {
-          node.classList.remove('outline-dashed', 'outline-1', 'outline-lime-400', 'rounded-lg', 'px-1');
-        }
-      });
-
-      if (btnLabel) {
-        btnLabel.innerText = editModeActive ? 'Done Editing' : 'Quick Edit Mode';
-      }
-      if (exportBtn) {
-        if (editModeActive) {
-          exportBtn.classList.remove('hidden');
-          exportBtn.classList.add('inline-flex');
-        } else {
-          exportBtn.classList.add('hidden');
-          exportBtn.classList.remove('inline-flex');
-        }
-      }
-
-      showToast(editModeActive
-        ? 'Quick Edit ON: Click any outlined text to edit, then click Copy HTML'
-        : 'Quick Edit OFF: Edits saved in current session');
-    }
-
-    function exportUpdatedHtml() {
-      // Temporarily turn off editing outlines so exported HTML is clean
-      const wasEditing = editModeActive;
-      if (wasEditing) toggleInlineEdit();
-
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      copyTextToClipboard(fullHtml, 'Full updated index.html copied to clipboard!');
-
-      if (wasEditing) toggleInlineEdit();
-    }
-  </script>
 </body>
 </html>
